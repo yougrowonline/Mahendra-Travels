@@ -1,0 +1,6 @@
+{
+  "name": "Mahendra Travels",
+  "description": "Static premium travel agency website with customizable tour packages and direct WhatsApp booking for Mahendra Travels Kolkata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
