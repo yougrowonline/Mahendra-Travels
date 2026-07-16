@@ -1,13 +1,1225 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahendra Travels - Premium Tour Packages & Aircrew Transit</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom premium styling */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .custom-shadow {
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+    }
+    /* Hide scrollbar but keep functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans selection:bg-red-600 selection:text-white flex flex-col justify-between min-h-screen">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-red-700 text-white text-xs py-2 px-4 font-sans font-medium flex flex-wrap justify-between items-center gap-2 relative z-50">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+      <span>Welcome Air India Crew & Holiday Inn Kolkata Airport Guests</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="tel:7033897145" class="hover:underline flex items-center gap-1">
+        <i data-lucide="phone" class="w-3 h-3"></i> Call: +91 7033897145
+      </a>
+      <span class="hidden sm:inline">|</span>
+      <span class="hidden sm:inline">mahendratravells@gmail.com</span>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-gray-100 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+          <div class="bg-amber-500 text-white p-2.5 rounded-xl shadow-md flex items-center justify-center">
+            <i data-lucide="plane" class="w-6 h-6 rotate-45"></i>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold font-display tracking-tight text-gray-900 flex items-center gap-1.5">
+              Mahendra <span class="text-red-600">Travels</span>
+            </h1>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">
+              Holiday Inn Kolkata Airport Welcome
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex space-x-1 lg:space-x-2">
+          <button onclick="switchTab('home')" id="btn-home" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 bg-red-50 text-red-600 shadow-sm border border-red-100/50 font-semibold">
+            Home
+          </button>
+          <button onclick="switchTab('destinations')" id="btn-destinations" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+            Destinations
+          </button>
+          <button onclick="switchTab('services')" id="btn-services" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+            Services
+          </button>
+          <button onclick="switchTab('about')" id="btn-about" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+            About Us
+          </button>
+          <button onclick="switchTab('booking')" id="btn-booking" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+            Book Package
+          </button>
+        </nav>
+
+        <!-- Direct CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="https://wa.me/917033897145?text=Hello%20Mahendra%20Travels!%20I%20am%20interested%20in%20booking%20a%20holiday%20package." target="_blank" rel="noopener" class="bg-green-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-green-700 transition-all flex items-center gap-2 shadow-sm">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            WhatsApp Inquiry
+          </a>
+        </div>
+
+        <!-- Mobile Menu Trigger -->
+        <div class="flex md:hidden">
+          <button onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 focus:outline-none">
+            <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white">
+      <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+        <button onclick="switchTab('home')" class="block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-600 hover:bg-gray-50">Home</button>
+        <button onclick="switchTab('destinations')" class="block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-600 hover:bg-gray-50">Destinations</button>
+        <button onclick="switchTab('services')" class="block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-600 hover:bg-gray-50">Services</button>
+        <button onclick="switchTab('about')" class="block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-600 hover:bg-gray-50">About Us</button>
+        <button onclick="switchTab('booking')" class="block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-600 hover:bg-gray-50">Book Package</button>
+        <div class="pt-4 pb-2 border-t border-gray-100 px-4 flex flex-col gap-3">
+          <a href="tel:7033897145" class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gray-100 text-gray-800 font-medium text-sm hover:bg-gray-200 transition-all">
+            <i data-lucide="phone" class="w-4 h-4"></i> Call Agent
+          </a>
+          <a href="https://wa.me/917033897145?text=Hello%20Mahendra%20Travels!%20I%20am%20interested%20in%20booking%20a%20holiday%20package." target="_blank" rel="noopener" class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-green-600 text-white font-semibold text-sm hover:bg-green-700 transition-all shadow-sm">
+            <i data-lucide="compass" class="w-4 h-4"></i> WhatsApp Chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Views Container -->
+  <main class="flex-grow">
+    
+    <!-- HOME TAB VIEW -->
+    <div id="view-home" class="tab-view space-y-16 pb-16">
+      
+      <!-- Hero Banner -->
+      <section class="relative min-h-[85vh] bg-gray-900 flex items-center justify-center text-white px-4 py-16 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=1600" alt="Travel Banner" class="w-full h-full object-cover opacity-35 scale-105" referrerpolicy="no-referrer">
+          <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/70 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center space-y-8 animate-fade-in-up">
+          <div class="inline-flex items-center gap-2 bg-red-600/90 text-white px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest shadow-lg border border-red-500/30 backdrop-blur-md mx-auto">
+            <i data-lucide="plane" class="w-3.5 h-3.5"></i>
+            Air India Crew & Holiday Inn Special Services
+          </div>
+
+          <h2 class="text-4xl sm:text-6xl lg:text-7xl font-bold font-display tracking-tight text-white leading-tight">
+            Discover Scenic Havens <br>
+            With <span class="text-amber-400 font-extrabold relative inline-block">
+              Mahendra Travels
+              <span class="absolute left-0 bottom-1 w-full h-1 bg-red-600 rounded"></span>
+            </span>
+          </h2>
+
+          <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto font-sans font-light leading-relaxed">
+            Providing premium customized travel services, secure flight bookings, and hassle-free tour packages. Based seamlessly at <span class="text-white font-medium">Holiday Inn Kolkata Airport</span>, customized beautifully for you.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+            <button onclick="switchTab('destinations')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 hover:scale-105 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="compass" class="w-4.5 h-4.5"></i> Explore Best Destinations
+            </button>
+            <button onclick="switchTab('booking')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 text-white font-bold hover:bg-white/20 hover:scale-105 transition-all shadow-md backdrop-blur-md border border-white/20 flex items-center justify-center gap-2 cursor-pointer">
+              Book Your Tour Now
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust badging -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 flex items-start gap-4 hover:shadow-2xl transition-all">
+            <div class="bg-amber-100 text-amber-600 p-3.5 rounded-xl shrink-0">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 font-display">Elite Crew Hospitality</h3>
+              <p class="text-sm text-gray-500 mt-1">Official travel support crafted for airline pilots, cabin crew, and airport transit guests.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 flex items-start gap-4 hover:shadow-2xl transition-all">
+            <div class="bg-red-100 text-red-600 p-3.5 rounded-xl shrink-0">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 font-display">100% Secure Bookings</h3>
+              <p class="text-sm text-gray-500 mt-1">Zero-risk package customized plans shared instantly on WhatsApp with direct verification.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 flex items-start gap-4 hover:shadow-2xl transition-all">
+            <div class="bg-green-100 text-green-600 p-3.5 rounded-xl shrink-0">
+              <i data-lucide="heart" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 font-display">Personalized Care</h3>
+              <p class="text-sm text-gray-500 mt-1">Custom itineraries, flexible travel times, premium hotel picks, and local guide support.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Best Selling Packages -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="text-red-600 font-bold uppercase text-xs tracking-wider">Top Packages</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 font-display">Our Best Selling Destinations</h2>
+          <p class="text-gray-500 max-w-2xl mx-auto">Selected with extreme care, high traveler feedback, and outstanding local experiences.</p>
+        </div>
+
+        <div id="home-featured-destinations" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Dynamically populated via script -->
+        </div>
+
+        <div class="text-center pt-4">
+          <button onclick="switchTab('destinations')" class="px-6 py-3 bg-red-50 text-red-600 font-bold rounded-xl text-sm hover:bg-red-100 transition-all cursor-pointer">
+            View All Holiday Destinations
+          </button>
+        </div>
+      </section>
+
+      <!-- Services summary -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-4">
+        <div class="text-center space-y-2">
+          <span class="text-amber-600 font-bold uppercase text-xs tracking-wider">Premium Offerings</span>
+          <h2 class="text-3xl font-bold text-gray-900 font-display">Services Offered by Mahendra Travels</h2>
+          <p class="text-gray-500 max-w-2xl mx-auto">Providing complete travel solutions departing from the Kolkata Airport neighborhood with utmost hospitality.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4 hover:shadow-md transition-all">
+            <div class="bg-red-50 text-red-600 p-3 rounded-xl w-fit">
+              <i data-lucide="plane" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 font-display">Flight & Train Ticketing</h3>
+            <p class="text-sm text-gray-500 leading-relaxed font-sans">
+              Instant flight tickets, train reservations, seat allocation, and automated web check-in assistance. Perfect for busy crews or sudden transfers.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4 hover:shadow-md transition-all">
+            <div class="bg-amber-50 text-amber-600 p-3 rounded-xl w-fit">
+              <i data-lucide="building" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 font-display">Hotel & Layover Partner Desk</h3>
+            <p class="text-sm text-gray-500 leading-relaxed font-sans">
+              Strongly aligned with Holiday Inn Kolkata Airport welcome counter. Get priority premium rooms, early check-ins, and flexible cancellation policies.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4 hover:shadow-md transition-all">
+            <div class="bg-blue-50 text-blue-600 p-3 rounded-xl w-fit">
+              <i data-lucide="car" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 font-display">Chauffeur-Driven Luxury Cabs</h3>
+            <p class="text-sm text-gray-500 leading-relaxed font-sans">
+              Premium sanitized AC SUVs (Innova, Ertiga) & sedans prepared with experienced mountain and coastal road drivers for comfortable layover rides.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center pt-2">
+          <button onclick="switchTab('services')" class="px-5 py-2.5 bg-gray-900 text-white font-bold rounded-xl text-xs hover:bg-red-600 transition-all cursor-pointer">
+            Explore All 6+ Specialized Services
+          </button>
+        </div>
+      </section>
+
+      <!-- Special Crew Support Banner -->
+      <section class="bg-amber-50 border-y border-amber-100 py-16 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
+          <div class="md:w-1/3 flex justify-center">
+            <div class="relative">
+              <div class="absolute inset-0 bg-red-600 rounded-2xl rotate-3 scale-105 opacity-10"></div>
+              <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=400" alt="Crew Welcoming" class="w-64 h-64 object-cover rounded-2xl shadow-xl relative z-10" referrerpolicy="no-referrer">
+            </div>
+          </div>
+          <div class="md:w-2/3 space-y-6 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 bg-amber-200 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">
+              <i data-lucide="sparkles" class="w-3 h-3"></i> Holiday Inn Kolkata Airport Partner
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900 font-display">Specialized Airport Transit & Cabin Crew Transport</h2>
+            <p class="text-gray-600 leading-relaxed font-sans">
+              As regular partners catering to aviation specialists, we understand tight layover schedules, dynamic booking adjustments, and premium comfort standards. Enjoy express VIP booking assistance, airport shuttle service, and custom West Bengal day tours designed for crew relaxation.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-4">
+              <a href="tel:7033897145" class="px-5 py-3 bg-red-600 text-white font-bold rounded-lg text-sm hover:bg-red-700 transition-all flex items-center gap-2 shadow-sm">
+                <i data-lucide="phone" class="w-4 h-4"></i> Contact Priority Line
+              </a>
+              <a href="https://wa.me/917033897145?text=Hello%20Mahendra%20Travels!%20I%20am%20an%20Air%20India%20Crew%20member/Holiday%20Inn%20Guest%20and%20need%20travel%20assistance." target="_blank" rel="noopener" class="px-5 py-3 bg-green-600 text-white font-bold rounded-lg text-sm hover:bg-green-700 transition-all flex items-center gap-2 shadow-sm">
+                WhatsApp Priority Support
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Reviews -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center space-y-2">
+          <h2 class="text-3xl font-bold text-gray-900 font-display">What Our Guests Say</h2>
+          <p class="text-gray-500 max-w-2xl mx-auto">Genuine testimonials from airport passengers, hotel residents, and aviation crew.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-50 space-y-4">
+            <div class="flex gap-1 text-amber-500">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+            </div>
+            <p class="text-gray-600 italic text-sm font-sans leading-relaxed">"Mahendra Travels has been my go-to choice for city transit and local tours during my Kolkata layovers. Always punctual, luxury cars, and very professional behavior."</p>
+            <div class="pt-2">
+              <h4 class="font-bold text-gray-900 text-sm font-display">Captain Suresh Sharma</h4>
+              <p class="text-xs text-red-600 font-medium">Air India Pilot</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-50 space-y-4">
+            <div class="flex gap-1 text-amber-500">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+            </div>
+            <p class="text-gray-600 italic text-sm font-sans leading-relaxed">"Booked a Darjeeling package for my parents from Kolkata airport office. Everything was perfectly organized—hotels, vehicles, sightseeing. Highly recommended!"</p>
+            <div class="pt-2">
+              <h4 class="font-bold text-gray-900 text-sm font-display">Pratima Bose</h4>
+              <p class="text-xs text-red-600 font-medium">Holiday Inn Guest</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-50 space-y-4">
+            <div class="flex gap-1 text-amber-500">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500 text-amber-500"></i>
+            </div>
+            <p class="text-gray-600 italic text-sm font-sans leading-relaxed">"Very easy and fast package customization. The WhatsApp booking tool worked flawlessly, and I received the detailed driver information on chat within minutes."</p>
+            <div class="pt-2">
+              <h4 class="font-bold text-gray-900 text-sm font-display">Amitabh Sen</h4>
+              <p class="text-xs text-red-600 font-medium">Corporate Traveler</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- DESTINATIONS TAB VIEW -->
+    <div id="view-destinations" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 pb-16">
+      <div class="text-center space-y-4 max-w-3xl mx-auto animate-fade-in-up">
+        <div class="inline-flex items-center gap-1.5 bg-red-50 text-red-600 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i> Customizable Holiday Plans
+        </div>
+        <h1 class="text-4xl font-extrabold font-display text-gray-900 tracking-tight">
+          Explore Our Handcrafted <span class="text-red-600">Packages</span>
+        </h1>
+        <p class="text-gray-500 font-sans">
+          Whether you crave a chilly Himalayan breeze or a serene sea beach sunset, Mahendra Travels is ready with customized plans starting directly from Kolkata.
+        </p>
+      </div>
+
+      <!-- Search & Category Filters -->
+      <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 space-y-6">
+        <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+          <div class="relative w-full md:max-w-md">
+            <i data-lucide="search" class="absolute left-4 top-3.5 text-gray-400 w-5 h-5"></i>
+            <input type="text" id="dest-search" oninput="filterDestinations()" placeholder="Search mountains, sea beach, tigers..." class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-sans">
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto pb-1 md:pb-0 w-full md:w-auto no-scrollbar scroll-smooth">
+            <button onclick="setCategoryFilter('all')" id="cat-all" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-red-600 text-white shadow-md font-semibold">All Places</button>
+            <button onclick="setCategoryFilter('hills')" id="cat-hills" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-gray-100 text-gray-600 hover:bg-gray-200">Hills & Mountains</button>
+            <button onclick="setCategoryFilter('beaches')" id="cat-beaches" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-gray-100 text-gray-600 hover:bg-gray-200">Beaches & Lakes</button>
+            <button onclick="setCategoryFilter('wildlife')" id="cat-wildlife" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-gray-100 text-gray-600 hover:bg-gray-200">Wildlife Safaris</button>
+            <button onclick="setCategoryFilter('cultural')" id="cat-cultural" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-gray-100 text-gray-600 hover:bg-gray-200">Cultural & Temples</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Destination Grid -->
+      <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+
+      <!-- Custom Request Notice banner -->
+      <section class="bg-gradient-to-r from-red-600 to-amber-500 rounded-3xl text-white p-8 md:p-12 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10">
+          <i data-lucide="compass" class="w-60 h-60"></i>
+        </div>
+        <div class="relative z-10 max-w-3xl space-y-6">
+          <div class="inline-flex items-center gap-1 bg-white/20 px-3 py-1 rounded-full text-xs font-semibold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Custom Packages
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-bold font-display">Need a Fully Custom Plan Instead?</h2>
+          <p class="text-red-50 text-sm sm:text-base leading-relaxed font-sans">
+            Don't worry! We design tailor-made itineraries tailored exactly to your vacation days, budget, hotel preferences, and transport requests. Simply open our booking form and share your ideas with us!
+          </p>
+          <button onclick="switchTab('booking')" class="px-6 py-3 bg-white text-red-600 hover:bg-red-50 font-bold rounded-xl text-sm transition-all hover:scale-105 shadow-md cursor-pointer">
+            Create Custom Plan Now
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- SERVICES TAB VIEW -->
+    <div id="view-services" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 pb-16">
+      <div class="text-center space-y-4 max-w-3xl mx-auto animate-fade-in-up">
+        <span class="text-xs font-bold uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Exquisite Services</span>
+        <h1 class="text-4xl font-extrabold font-display text-gray-900 tracking-tight">
+          How Can <span class="text-red-600">Mahendra Travels</span> Assist You?
+        </h1>
+        <p class="text-gray-500 font-sans">
+          From the busy runways of Netaji Subhash Chandra Bose International Airport to the highest altitudes of Sikkim, we guarantee a premium, safe, and comfortable journey.
+        </p>
+      </div>
+
+      <!-- Services List -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all space-y-6">
+          <div class="space-y-4">
+            <div class="bg-gray-50 w-14 h-14 rounded-xl flex items-center justify-center text-red-600">
+              <i data-lucide="plane" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 font-display">Flight & Train Ticketing</h3>
+            <p class="text-sm text-gray-500 font-sans leading-relaxed">Quick flight reservations, seat choices, and web check-in assistance. Specialized in managing priority bookings for airline crews and airport employees.</p>
+          </div>
+          <div class="pt-4 border-t border-gray-50 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Priority booking options</div>
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Dynamic schedule management</div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all space-y-6">
+          <div class="space-y-4">
+            <div class="bg-gray-50 w-14 h-14 rounded-xl flex items-center justify-center text-amber-600">
+              <i data-lucide="building" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 font-display">Airport Hotel Partnerships</h3>
+            <p class="text-sm text-gray-500 font-sans leading-relaxed">Exclusive partner tie-ups with premium properties including Holiday Inn Kolkata Airport, luxurious homestays, and elite resorts across Darjeeling & Puri.</p>
+          </div>
+          <div class="pt-4 border-t border-gray-50 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Complimentary breakfast packs</div>
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Special crew discounts</div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all space-y-6">
+          <div class="space-y-4">
+            <div class="bg-gray-50 w-14 h-14 rounded-xl flex items-center justify-center text-blue-600">
+              <i data-lucide="car" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 font-display">Premium Mountain & Coast Fleet</h3>
+            <p class="text-sm text-gray-500 font-sans leading-relaxed">Chauffeur-driven air-conditioned SUVs, sedans, and hatchbacks (Innova, Scorpio, Ertiga) maintained specifically for high-altitude mountain climbs.</p>
+          </div>
+          <div class="pt-4 border-t border-gray-50 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Experienced hill drivers</div>
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> 24/7 airport pick & drop</div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all space-y-6">
+          <div class="space-y-4">
+            <div class="bg-gray-50 w-14 h-14 rounded-xl flex items-center justify-center text-emerald-600">
+              <i data-lucide="briefcase" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 font-display">Corporate & Aircrew Special Care</h3>
+            <p class="text-sm text-gray-500 font-sans leading-relaxed">Highly organized transit packages, premium layover leisure coordination, luggage transfer support, and city sight tours catered to aviation crew.</p>
+          </div>
+          <div class="pt-4 border-t border-gray-50 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Dedicated transit coordinator</div>
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Flexible timeline options</div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all space-y-6">
+          <div class="space-y-4">
+            <div class="bg-gray-50 w-14 h-14 rounded-xl flex items-center justify-center text-purple-600">
+              <i data-lucide="calendar-days" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 font-display">Customized Holiday Packages</h3>
+            <p class="text-sm text-gray-500 font-sans leading-relaxed">Fully personalized vacation templates for families, honeymooners, and solo adventurers. Plan every detail according to your exact budget and preference.</p>
+          </div>
+          <div class="pt-4 border-t border-gray-50 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Tailor-made day schedules</div>
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Local expert guides</div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all space-y-6">
+          <div class="space-y-4">
+            <div class="bg-gray-50 w-14 h-14 rounded-xl flex items-center justify-center text-rose-600">
+              <i data-lucide="badge-check" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 font-display">Visa & Passport Assistance</h3>
+            <p class="text-sm text-gray-500 font-sans leading-relaxed">Simple consulting and document formatting for international packages, especially focused on nearby Asian wonders like Thailand & Bali.</p>
+          </div>
+          <div class="pt-4 border-t border-gray-50 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Hassle-free document guide</div>
+            <div class="flex items-center gap-2 text-xs text-gray-600 font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Airport immigration updates</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Service Section -->
+      <section class="bg-gray-900 rounded-3xl text-white p-8 md:p-12 shadow-xl relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-red-600/10 rounded-full blur-3xl"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+          <h2 class="text-2xl sm:text-3xl font-bold font-display">Planning a Flight transit or Holiday package with us?</h2>
+          <p class="text-gray-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            Our office desk near Holiday Inn Kolkata Airport welcome counter is always live. Let us manage your ticketing, vehicles, and stay coordinates safely.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">
+            <button onclick="switchTab('booking')" class="px-6 py-3.5 bg-red-600 text-white font-bold rounded-xl text-sm hover:bg-red-700 transition-all hover:scale-105 cursor-pointer shadow-md">
+              Inquire Booking State
+            </button>
+            <a href="tel:7033897145" class="px-6 py-3.5 bg-white/10 text-white font-bold rounded-xl text-sm hover:bg-white/20 transition-all border border-white/20 flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4"></i> Call +91 7033897145
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT US TAB VIEW -->
+    <div id="view-about" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 pb-16">
+      <div class="text-center space-y-4 max-w-3xl mx-auto animate-fade-in-up">
+        <span class="text-xs font-bold uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Our Heritage</span>
+        <h1 class="text-4xl font-extrabold font-display text-gray-900 tracking-tight">
+          Mahendra Travels Story
+        </h1>
+        <p class="text-gray-500 font-sans">
+          Your trusted local partner for premium hospitality, safe travels, and majestic holiday plans departing from Kolkata.
+        </p>
+      </div>
+
+      <!-- Main info split -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 bg-red-50 text-red-700 font-semibold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Air India Crew Special Hospitality
+          </div>
+          <h2 class="text-3xl font-bold text-gray-900 font-display leading-tight">
+            Seamlessly Serving Airport Transits near Holiday Inn Kolkata Airport
+          </h2>
+          <p class="text-gray-600 font-sans leading-relaxed">
+            Founded with the singular mission of bringing hassle-free, premium, and affordable tour services to Kolkata, Mahendra Travels has grown into a premier travel companion. Strategically placed near the <strong>Holiday Inn Kolkata Airport</strong>, we specialize in offering warm welcome services, flight ticket assistance, and luxury tourist vehicles.
+          </p>
+          <p class="text-gray-600 font-sans leading-relaxed">
+            We hold a special affection for the <strong>Air India Crew and corporate airline transit guests</strong>. We understand that tight flight patterns and hectic schedules deserve top-tier, reliable, and comfortable transport care. Our custom mountain trips to Darjeeling/Sikkim and beach holidays are fully customizable so crew members can fully unwind.
+          </p>
+
+          <div class="p-4 bg-amber-50 rounded-2xl border border-amber-100 flex items-start gap-3">
+            <i data-lucide="coffee" class="text-amber-600 shrink-0 mt-0.5 w-5 h-5"></i>
+            <div class="text-xs sm:text-sm text-amber-900 font-medium">
+              "We take care of all vehicle licensing, luxury hotel bookings, and tourist permits beforehand. You just arrive and begin your journey." — Mahendra Travels Team
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute inset-0 bg-red-600 rounded-3xl rotate-2 opacity-10"></div>
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=800" alt="About Us Banner" class="w-full h-96 object-cover rounded-3xl shadow-xl relative z-10" referrerpolicy="no-referrer">
+        </div>
+      </div>
+
+      <!-- Milestones Grid -->
+      <div class="space-y-8">
+        <div class="text-center">
+          <h3 class="text-2xl font-bold text-gray-900 font-display">Why Book with Mahendra Travels?</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-3">
+            <div class="p-3 bg-gray-50 rounded-xl w-fit text-amber-600">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-gray-900 text-base font-display">Premium Aviation Care</h4>
+            <p class="text-xs text-gray-500 font-sans leading-relaxed">Recognized for excellent on-time transit support for Air India Pilots & Cabin Crew near Kolkata Airport.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-3">
+            <div class="p-3 bg-gray-50 rounded-xl w-fit text-green-600">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-gray-900 text-base font-display">100% Secure Tours</h4>
+            <p class="text-xs text-gray-500 font-sans leading-relaxed">Transparent pricing with zero hidden charges. Direct reservation updates shared over active WhatsApp streams.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-3">
+            <div class="p-3 bg-gray-50 rounded-xl w-fit text-blue-600">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-gray-900 text-base font-display">24/7 Airport Support</h4>
+            <p class="text-xs text-gray-500 font-sans leading-relaxed">Round-the-clock desks prepared for flight delays, layover changes, and instant hotel pick-ups.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-3">
+            <div class="p-3 bg-gray-50 rounded-xl w-fit text-red-600">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-bold text-gray-900 text-base font-display">1000+ Happy Explorers</h4>
+            <p class="text-xs text-gray-500 font-sans leading-relaxed">Successfully served corporate team tours, senior-citizen retreats, and young mountain trekkers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING FORM TAB VIEW -->
+    <div id="view-booking" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 pb-16">
+      <div class="text-center space-y-4 max-w-2xl mx-auto animate-fade-in-up">
+        <span class="text-xs font-bold uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Book via WhatsApp</span>
+        <h1 class="text-4xl font-extrabold font-display text-gray-900 tracking-tight">
+          Start Your <span class="text-red-600">Journey</span>
+        </h1>
+        <p class="text-gray-500 font-sans">
+          Fill out the details below. Our priority travel advisor will receive your customized inquiry instantly on WhatsApp and share details.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Sidebar contact details -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md space-y-6">
+            <h3 class="text-lg font-bold text-gray-900 font-display">Mahendra Travels</h3>
+            <p class="text-xs text-gray-500 font-sans uppercase tracking-wider font-semibold">Kolkata Airport Operations</p>
+
+            <div class="space-y-4">
+              <a href="tel:7033897145" class="flex items-start gap-3 hover:text-red-600 group transition-all">
+                <div class="p-3 bg-red-50 text-red-600 rounded-xl group-hover:bg-red-600 group-hover:text-white transition-all shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-gray-400 font-bold uppercase block tracking-wider">Helpline Number</span>
+                  <span class="text-sm font-semibold text-gray-800">+91 7033897145</span>
+                </div>
+              </a>
+
+              <a href="mailto:mahendratravells@gmail.com" class="flex items-start gap-3 hover:text-red-600 group transition-all">
+                <div class="p-3 bg-red-50 text-red-600 rounded-xl group-hover:bg-red-600 group-hover:text-white transition-all shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-gray-400 font-bold uppercase block tracking-wider">Email Address</span>
+                  <span class="text-sm font-semibold text-gray-800">mahendratravells@gmail.com</span>
+                </div>
+              </a>
+
+              <div class="flex items-start gap-3">
+                <div class="p-3 bg-red-50 text-red-600 rounded-xl shrink-0">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-gray-400 font-bold uppercase block tracking-wider">Location Desks</span>
+                  <span class="text-sm font-semibold text-gray-800">Holiday Inn Kolkata Airport, Welcome Counter, Kolkata, WB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-6 border-t border-gray-100">
+              <h4 class="text-xs font-bold text-red-600 uppercase tracking-widest mb-2">Priority for Crew Members</h4>
+              <p class="text-xs text-gray-500 leading-relaxed font-sans">
+                Air India pilots, cabin crew, and ground team members can request customized day-layover excursions. Highlight "Air India Crew" in special requests box for express benefits.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form fields -->
+        <div class="lg:col-span-8">
+          <div id="booking-form-box" class="bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-md">
+            <form onsubmit="handleInquirySubmit(event)" class="space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Full name -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Full Name <span class="text-red-500">*</span></label>
+                  <div class="relative">
+                    <i data-lucide="user" class="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4"></i>
+                    <input required type="text" id="form-name" placeholder="e.g. Dileep Kumar" class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-sans">
+                  </div>
+                </div>
+
+                <!-- WhatsApp Phone -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">WhatsApp Number <span class="text-red-500">*</span></label>
+                  <div class="relative">
+                    <i data-lucide="phone" class="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4"></i>
+                    <input required type="tel" id="form-phone" placeholder="e.g. 7033897145" class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-sans">
+                  </div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Gmail Address</label>
+                  <div class="relative">
+                    <i data-lucide="mail" class="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4"></i>
+                    <input type="email" id="form-email" placeholder="e.g. mahendratravells@gmail.com" class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-sans">
+                  </div>
+                </div>
+
+                <!-- Select Destination -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Tour Destination</label>
+                  <div class="relative">
+                    <i data-lucide="compass" class="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4"></i>
+                    <select id="form-destination" class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-sans appearance-none">
+                      <option value="">-- Choose or Write in Notes --</option>
+                      <option value="Darjeeling Hills">Darjeeling Hills (4 Days / 3 Nights)</option>
+                      <option value="Sikkim & Gangtok">Sikkim & Gangtok (6 Days / 5 Nights)</option>
+                      <option value="Sundarbans Tiger Reserve">Sundarbans Tiger Reserve (3 Days / 2 Nights)</option>
+                      <option value="Puri & Konark Temple">Puri & Konark Temple (4 Days / 3 Nights)</option>
+                      <option value="Digha & Mandarmani">Digha & Mandarmani (3 Days / 2 Nights)</option>
+                      <option value="Thailand Tour">Bangkok & Pattaya Thailand (5 Days / 4 Nights)</option>
+                      <option value="Custom Flight Ticket Only">Flight / Train Ticket Only</option>
+                      <option value="Customized Multi-city Package">Customized Multi-city Package</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Number of travelers -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">No. of Travelers</label>
+                  <div class="relative">
+                    <i data-lucide="users" class="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4"></i>
+                    <input type="number" id="form-travelers" min="1" max="100" value="2" class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-sans">
+                  </div>
+                </div>
+
+                <!-- Date of Travel -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Travel Start Date</label>
+                  <div class="relative">
+                    <i data-lucide="calendar" class="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4"></i>
+                    <input type="date" id="form-date" class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-sans">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Special Comments -->
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Special Requirements / Notes</label>
+                <div class="relative">
+                  <i data-lucide="message-square" class="absolute left-3.5 top-3 text-gray-400 w-4 h-4"></i>
+                  <textarea id="form-comments" rows="4" placeholder="Describe any hotel requests, Air India Crew reference, local car preferences..." class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-sans resize-none"></textarea>
+                </div>
+              </div>
+
+              <!-- Action Button -->
+              <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all hover:scale-[1.01] cursor-pointer">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                Send Inquiry to WhatsApp (Direct Share)
+              </button>
+            </form>
+          </div>
+
+          <!-- Success state message (Hidden initially) -->
+          <div id="booking-success-box" class="hidden bg-green-50 border border-green-200 p-8 rounded-2xl text-center space-y-6 shadow-md">
+            <div class="bg-green-100 text-green-600 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto shadow-sm">
+              <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-2xl font-bold text-green-900 font-display">Inquiry Sent to WhatsApp!</h3>
+              <p class="text-sm text-green-700 max-w-md mx-auto">
+                Your inquiry message has been formatted elegantly. If WhatsApp didn't open automatically, you can click the priority button below to connect with Mahendra Travels instantly.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <button onclick="resendWhatsApp()" class="px-6 py-3 bg-green-600 text-white font-bold rounded-xl text-sm hover:bg-green-700 transition-all cursor-pointer shadow-md">
+                Re-open WhatsApp Chat
+              </button>
+              <button onclick="resetInquiryForm()" class="px-6 py-3 bg-white border border-green-200 text-green-700 font-semibold rounded-xl text-sm hover:bg-green-100 transition-all cursor-pointer">
+                Create New Inquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer Area -->
+  <footer class="bg-gray-950 text-gray-400 border-t border-gray-900 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-gray-900">
+      
+      <!-- Brand description -->
+      <div class="md:col-span-4 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="bg-amber-500 text-white p-2 rounded-lg flex items-center justify-center">
+            <i data-lucide="plane" class="w-5 h-5 rotate-45"></i>
+          </div>
+          <h3 class="text-xl font-bold font-display text-white tracking-tight">
+            Mahendra <span class="text-red-500">Travels</span>
+          </h3>
+        </div>
+        <p class="text-xs text-gray-500 leading-relaxed font-sans">
+          Premium transit care, dynamic flight ticketing assistance, and customized hill and sea beach holiday packages departing from Kolkata airport neighborhood. Partner welcome desks for Holiday Inn guests.
+        </p>
+        <div class="inline-flex items-center gap-1.5 bg-red-950/50 text-red-400 border border-red-900/40 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+          <i data-lucide="award" class="w-3 h-3 text-red-400"></i> Air India Crew Priority
+        </div>
+      </div>
+
+      <!-- Quick packages -->
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="text-white font-bold text-sm uppercase tracking-widest font-display">Holiday Packages</h4>
+        <ul class="space-y-2 text-xs">
+          <li><button onclick="switchTab('destinations')" class="hover:text-white transition-all text-left">Darjeeling tea hills getaway</button></li>
+          <li><button onclick="switchTab('destinations')" class="hover:text-white transition-all text-left">Sikkim Gangtok high lakes tour</button></li>
+          <li><button onclick="switchTab('destinations')" class="hover:text-white transition-all text-left">Sundarbans royal bengal safari</button></li>
+          <li><button onclick="switchTab('destinations')" class="hover:text-white transition-all text-left">Puri Konark spiritual escape</button></li>
+          <li><button onclick="switchTab('destinations')" class="hover:text-white transition-all text-left">Mandarmani coastal drivable beach</button></li>
+        </ul>
+      </div>
+
+      <!-- Company sitemap -->
+      <div class="md:col-span-2 space-y-4">
+        <h4 class="text-white font-bold text-sm uppercase tracking-widest font-display">Sitemap</h4>
+        <ul class="space-y-2 text-xs">
+          <li><button onclick="switchTab('home')" class="hover:text-white transition-all">Home</button></li>
+          <li><button onclick="switchTab('destinations')" class="hover:text-white transition-all">Destinations</button></li>
+          <li><button onclick="switchTab('services')" class="hover:text-white transition-all">Services</button></li>
+          <li><button onclick="switchTab('about')" class="hover:text-white transition-all">About Us</button></li>
+          <li><button onclick="switchTab('booking')" class="hover:text-white transition-all">Inquiry Form</button></li>
+        </ul>
+      </div>
+
+      <!-- Agency coordinates -->
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="text-white font-bold text-sm uppercase tracking-widest font-display">Contact Agency</h4>
+        <ul class="space-y-3 text-xs">
+          <li class="flex items-center gap-2">
+            <i data-lucide="phone" class="text-amber-500 w-4.5 h-4.5 shrink-0"></i>
+            <a href="tel:7033897145" class="hover:text-white transition-all">+91 7033897145</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="mail" class="text-amber-500 w-4.5 h-4.5 shrink-0"></i>
+            <a href="mailto:mahendratravells@gmail.com" class="hover:text-white transition-all">mahendratravells@gmail.com</a>
+          </li>
+          <li class="flex items-start gap-2">
+            <i data-lucide="compass" class="text-amber-500 w-4.5 h-4.5 shrink-0 mt-0.5"></i>
+            <span>Holiday Inn Kolkata Airport Welcome Counter, Kolkata, West Bengal</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Legal note bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-gray-600 font-sans">
+      <div>
+        © <span id="current-year"></span> Mahendra Travels. All rights reserved.
+      </div>
+      <div class="flex gap-4">
+        <span>Non-API WhatsApp Dispatch</span>
+        <span>•</span>
+        <span>Holiday Inn Kolkata Transit Support</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript logic to handle tabs and dynamic bindings -->
+  <script>
+    // Destinations static database
+    const destinations = [
+      {
+        id: 'darjeeling',
+        title: 'Darjeeling Hills',
+        subtitle: 'Queen of the Hills, West Bengal',
+        image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=800',
+        description: 'Bask in the magnificent view of Kanchenjunga, explore sprawling tea gardens, and ride the legendary Himalayan Toy Train. Ideal for quick mountain retreats.',
+        duration: '4 Days / 3 Nights',
+        price: '₹9,999 onwards',
+        rating: 4.8,
+        category: 'hills',
+        highlights: ['Tiger Hill sunrise', 'Batasia Loop & Ghoom Monastery', 'Happy Valley Tea Estate', 'Himalayan Mountaineering Institute']
+      },
+      {
+        id: 'gangtok',
+        title: 'Sikkim & Gangtok',
+        subtitle: 'Mystical Himalayan State',
+        image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&q=80&w=800',
+        description: 'Explore the high-altitude lakes, serene monasteries, and snow-capped peaks of Gangtok, Changu Lake, and Lachen-Lachung. A perfect adventurous getaway.',
+        duration: '6 Days / 5 Nights',
+        price: '₹14,999 onwards',
+        rating: 4.9,
+        category: 'hills',
+        highlights: ['Tsomgo (Changu) Lake', 'Nathula Pass Border', 'Yumthang Valley of Flowers', 'Gurudongmar Lake']
+      },
+      {
+        id: 'sundarbans',
+        title: 'Sundarbans Tiger Reserve',
+        subtitle: 'The Majestic Mangrove Forests',
+        image: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&q=60&w=600',
+        description: 'Navigate the winding rivers of the world\'s largest mangrove forest. Spot the elusive Royal Bengal Tiger, saltwater crocodiles, and diverse bird species.',
+        duration: '3 Days / 2 Nights',
+        price: '₹5,499 onwards',
+        rating: 4.6,
+        category: 'wildlife',
+        highlights: ['Sajnekhali Watch Tower', 'Mangrove Boat Safari', 'Local Tribal Dance & Feast', 'Dobanki Canopy Walk']
+      },
+      {
+        id: 'puri',
+        title: 'Puri & Konark Temple',
+        subtitle: 'Spiritual Golden Coast, Odisha',
+        image: 'https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&q=60&w=600',
+        description: 'Experience the divine atmosphere of Jagannath Temple, explore the UNESCO World Heritage Sun Temple at Konark, and unwind on the clean golden sand beaches.',
+        duration: '4 Days / 3 Nights',
+        price: '₹7,999 onwards',
+        rating: 4.7,
+        category: 'cultural',
+        highlights: ['Jagannath Temple Darshan', 'Konark Sun Temple', 'Chilika Lake Dolphin Spotting', 'Puri Golden Beach sunset']
+      },
+      {
+        id: 'digha',
+        title: 'Digha & Mandarmani',
+        subtitle: 'The Quick Weekend Coastal Escape',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800',
+        description: 'Perfect beach retreat from Kolkata. Unwind by the gentle waves of Digha or experience luxury resort stays and speed-boating along Mandarmani\'s wide drivable beach.',
+        duration: '3 Days / 2 Nights',
+        price: '₹4,999 onwards',
+        rating: 4.5,
+        category: 'beaches',
+        highlights: ['Mandarmani Marine Drive', 'Digha Science Center & Amravati Park', 'Fresh Seafood Beach Shacks', 'Red Crab spotting at Tajpur']
+      },
+      {
+        id: 'thailand',
+        title: 'Bangkok & Pattaya Tour',
+        subtitle: 'Tropical Thai Getaway',
+        image: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&q=80&w=800',
+        description: 'Embark on a budget-friendly international holiday. From golden Buddhist temples and vibrant street markets of Bangkok to beautiful beaches and watersports in Pattaya.',
+        duration: '5 Days / 4 Nights',
+        price: '₹29,999 onwards',
+        rating: 4.7,
+        category: 'cultural',
+        highlights: ['Coral Island speed boat tour', 'Grand Palace Bangkok', 'Safari World & Marine Park', 'Chaophraya River Cruise']
+      }
+    ];
+
+    let activeCategoryFilter = 'all';
+    let lastGeneratedInquiryUrl = '';
+
+    // Initialize Lucide icons on startup
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      document.getElementById('current-year').innerText = new Date().getFullYear();
+      renderFeaturedPackages();
+      renderAllPackagesGrid();
+    });
+
+    // Toggle Mobile menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Tab switching controller
+    function switchTab(tabId) {
+      // Hide all views
+      const views = document.querySelectorAll('.tab-view');
+      views.forEach(v => v.classList.add('hidden'));
+
+      // Show requested view
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+      // Update Nav buttons styling
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(btn => {
+        btn.className = "nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900";
+      });
+
+      const activeBtn = document.getElementById(`btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.className = "nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 bg-red-50 text-red-600 shadow-sm border border-red-100/50 font-semibold";
+      }
+
+      // Close mobile menu if open
+      document.getElementById('mobile-menu').classList.add('hidden');
+
+      // Smooth scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render 3 top selling packages on homepage
+    function renderFeaturedPackages() {
+      const parent = document.getElementById('home-featured-destinations');
+      parent.innerHTML = '';
+
+      destinations.slice(0, 3).forEach(dest => {
+        parent.innerHTML += `
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300">
+            <div class="relative h-64 w-full overflow-hidden">
+              <img src="${dest.image}" alt="${dest.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" referrerpolicy="no-referrer">
+              <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-gray-900 font-bold text-xs px-3 py-1.5 rounded-full shadow-md flex items-center gap-1">
+                <i data-lucide="star" class="w-3 h-3 fill-amber-500 text-amber-500"></i> ${dest.rating}
+              </div>
+              <div class="absolute bottom-4 right-4 bg-red-600 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow-md">
+                ${dest.duration}
+              </div>
+            </div>
+
+            <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="text-xs text-red-600 font-semibold tracking-wider uppercase block">${dest.subtitle}</span>
+                <h3 class="text-xl font-bold text-gray-900 font-display">${dest.title}</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 font-sans">${dest.description}</p>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-gray-400 block font-medium">Starting Price</span>
+                  <span class="text-lg font-bold text-red-600">${dest.price}</span>
+                </div>
+                <button onclick="quickSelectDestination('${dest.id}')" class="px-4 py-2 bg-gray-900 text-white text-xs font-bold rounded-lg hover:bg-red-600 transition-all cursor-pointer">
+                  Quick Booking
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      lucide.createIcons();
+    }
+
+    // Render full package listing
+    function renderAllPackagesGrid() {
+      const parent = document.getElementById('destinations-grid');
+      parent.innerHTML = '';
+
+      const query = document.getElementById('dest-search').value.toLowerCase();
+
+      const filtered = destinations.filter(dest => {
+        const matchesCategory = activeCategoryFilter === 'all' || dest.category === activeCategoryFilter;
+        const matchesQuery = dest.title.toLowerCase().includes(query) || 
+                             dest.subtitle.toLowerCase().includes(query) || 
+                             dest.description.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        parent.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+            <i data-lucide="compass" class="mx-auto text-gray-400 w-12 h-12 animate-spin mb-4"></i>
+            <h3 class="text-lg font-bold text-gray-900">No Tour Packages Found</h3>
+            <p class="text-sm text-gray-500 max-w-sm mx-auto mt-2">Try adjusting your search criteria or choosing a different filter category.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      filtered.forEach(dest => {
+        const highlightsHtml = dest.highlights.map(h => `
+          <li class="text-xs text-gray-600 flex items-center gap-2 font-sans">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> ${h}
+          </li>
+        `).join('');
+
+        parent.innerHTML += `
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300">
+            <div class="relative h-60 overflow-hidden">
+              <img src="${dest.image}" alt="${dest.title}" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+              <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-gray-900 font-bold text-xs px-3 py-1.5 rounded-full shadow-md flex items-center gap-1">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i> ${dest.rating}
+              </div>
+              <div class="absolute bottom-4 right-4 bg-gray-900/80 backdrop-blur-sm text-white font-semibold text-xs px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
+                <i data-lucide="clock" class="w-3 h-3"></i> ${dest.duration}
+              </div>
+            </div>
+
+            <div class="p-6 flex-grow flex flex-col justify-between space-y-6">
+              <div class="space-y-3">
+                <div class="flex items-center gap-1 text-red-600">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                  <span class="text-xs font-semibold tracking-wider uppercase">${dest.subtitle}</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 font-display">${dest.title}</h3>
+                <p class="text-sm text-gray-500 font-sans leading-relaxed line-clamp-3">${dest.description}</p>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-gray-50">
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest block">Main Highlights</span>
+                <ul class="grid grid-cols-1 gap-1.5">${highlightsHtml}</ul>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Estimated Cost</span>
+                  <span class="text-lg font-extrabold text-red-600 font-display">${dest.price}</span>
+                </div>
+                <button onclick="quickSelectDestination('${dest.id}')" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl hover:scale-105 transition-all shadow-md cursor-pointer">
+                  Inquire via Form
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      lucide.createIcons();
+    }
+
+    // Set category category filters
+    function setCategoryFilter(catId) {
+      activeCategoryFilter = catId;
+      const buttons = document.querySelectorAll('.cat-btn');
+      buttons.forEach(btn => {
+        btn.className = "cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-gray-100 text-gray-600 hover:bg-gray-200";
+      });
+      document.getElementById(`cat-${catId}`).className = "cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-red-600 text-white shadow-md font-semibold";
+      renderAllPackagesGrid();
+    }
+
+    // Filter by search bar query
+    function filterDestinations() {
+      renderAllPackagesGrid();
+    }
+
+    // Booking actions helper
+    function quickSelectDestination(destId) {
+      const match = destinations.find(d => d.id === destId);
+      if (match) {
+        document.getElementById('form-destination').value = match.title;
+      }
+      switchTab('booking');
+    }
+
+    // Form submit dispatcher to WhatsApp
+    function handleInquirySubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('form-name').value;
+      const phone = document.getElementById('form-phone').value;
+      const email = document.getElementById('form-email').value;
+      const dest = document.getElementById('form-destination').value;
+      const travelers = document.getElementById('form-travelers').value;
+      const date = document.getElementById('form-date').value;
+      const comments = document.getElementById('form-comments').value;
+
+      const formattedMessage = 
+        `*✨ NEW TOUR INQUIRY - MAHENDRA TRAVELS ✨*\n\n` +
+        `👤 *Name:* ${name}\n` +
+        `📱 *WhatsApp:* ${phone}\n` +
+        `✉️ *Email:* ${email || 'N/A'}\n` +
+        `📍 *Destination:* ${dest || 'Custom Package Planning'}\n` +
+        `👥 *Travelers:* ${travelers} Pax\n` +
+        `📅 *Date of Travel:* ${date || 'To be decided'}\n` +
+        `✍️ *Special Requests:* ${comments || 'No special requirements specified'}\n\n` +
+        `_Submitted via Mahendra Travels Online Portal_`;
+
+      const encoded = encodeURIComponent(formattedMessage);
+      const whatsappNo = '917033897145';
+      lastGeneratedInquiryUrl = `https://wa.me/${whatsappNo}?text=${encoded}`;
+
+      // Open in window
+      window.open(lastGeneratedInquiryUrl, '_blank', 'noopener,noreferrer');
+
+      // Show success container
+      document.getElementById('booking-form-box').classList.add('hidden');
+      document.getElementById('booking-success-box').classList.remove('hidden');
+    }
+
+    function resendWhatsApp() {
+      if (lastGeneratedInquiryUrl) {
+        window.open(lastGeneratedInquiryUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function resetInquiryForm() {
+      document.getElementById('form-name').value = '';
+      document.getElementById('form-phone').value = '';
+      document.getElementById('form-email').value = '';
+      document.getElementById('form-destination').value = '';
+      document.getElementById('form-travelers').value = '2';
+      document.getElementById('form-date').value = '';
+      document.getElementById('form-comments').value = '';
+
+      document.getElementById('booking-form-box').classList.remove('hidden');
+      document.getElementById('booking-success-box').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
